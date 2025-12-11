@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kullanıcı Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background: #ff6b6b;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Hoşgeldiniz, <%= user.name %>
+                <%= user.surname %>
+        </h1>
+        <a href="/logout" class="logout">Çıkış</a>
+    </header>
+
+    <div class="container">
+        <h2>Yeni Şikayet Ekle</h2>
+        <form action="/complaint/create" method="POST" enctype="multipart/form-data">
+            <select name="category" required>
+                <option value="">Kategori Seçin</option>
+                <option value="Temizlik">Temizlik</option>
+                <option value="Bakım-Onarım">Bakım-Onarım</option>
+                <option value="Güvenlik">Güvenlik</option>
+                <option value="Diğer">Diğer</option>
+            </select>
+            <textarea name="description" placeholder="Şikayetiniz..." required></textarea>
+            <input type="file" name="photo" accept="image/*">
+            <button type="submit">Gönder</button>
+        </form>
+
+        <h2>Şikayetlerim</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kategori</th>
+                    <th>Açıklama</th>
+                    <th>Fotoğraf</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% complaints.forEach(c=> { %>
+                    <tr>
+                        <td>
+                            <%= c.category %>
+                        </td>
+                        <td>
+                            <%= c.description %>
+                        </td>
+                        <td>
+                            <% if(c.photo) { %>
+                                <img src="<%= c.photo %>" alt="Fotoğraf" width="50">
+                                <% } %>
+                        </td>
+                        <td>
+                            <%= c.status %>
+                        </td>
+                        <td>
+                            <form action="/complaint/delete/<%= c.id %>" method="POST">
+                                <button type="submit">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

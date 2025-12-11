@@ -1,0 +1,19 @@
+# Node modules klasörü (çok büyük)
+node_modules/
+
+# Log dosyaları
+*.log
+
+# Veritabanı dosyası (isteğe bağlı)
+database.sqlite
+
+# Yüklenen dosyalar
+/public/uploads/
+
+# OS sistem dosyaları
+.DS_Store
+Thumbs.db
+
+# IDE dosyaları
+.vscode/
+.idea/

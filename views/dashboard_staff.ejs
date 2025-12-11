@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Personel Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 1000px;
+            margin: auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+        }
+
+        img {
+            max-width: 50px;
+            border-radius: 4px;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .logout {
+            float: right;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Personel Paneli</h1>
+        <div>Hoşgeldiniz, <%= user.name %>
+                <%= user.surname %> | <a href="/logout" class="logout">Çıkış</a></div>
+
+        <h2>Yeni Şikayetler</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kullanıcı</th>
+                    <th>Kategori</th>
+                    <th>Açıklama</th>
+                    <th>Fotoğraf</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% complaints.filter(c=> c.status !== 'yapıldı').forEach(c => { %>
+                    <tr>
+                        <td>
+                            <%= c.User.name %>
+                                <%= c.User.surname %>
+                        </td>
+                        <td>
+                            <%= c.category %>
+                        </td>
+                        <td>
+                            <%= c.description %>
+                        </td>
+                        <td>
+                            <% if(c.photo){ %>
+                                <img src="<%= c.photo %>">
+                                <% } %>
+                        </td>
+                        <td>
+                            <form action="/staff/update-status/<%= c.id %>" method="POST">
+                                <select name="status" onchange="this.form.submit()">
+                                    <option value="iletildi" <%=c.status==='iletildi' ? 'selected' : '' %>>İletildi
+                                    </option>
+                                    <option value="işlemde" <%=c.status==='işlemde' ? 'selected' : '' %>>İşlemde
+                                    </option>
+                                    <option value="beklemede" <%=c.status==='beklemede' ? 'selected' : '' %>>Beklemede
+                                    </option>
+                                    <option value="yapıldı" <%=c.status==='yapıldı' ? 'selected' : '' %>>Yapıldı
+                                    </option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+
+        <h2>Yapılan Şikayetler</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kullanıcı</th>
+                    <th>Kategori</th>
+                    <th>Açıklama</th>
+                    <th>Fotoğraf</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% complaints.filter(c=> c.status === 'yapıldı').forEach(c => { %>
+                    <tr>
+                        <td>
+                            <%= c.User.name %>
+                                <%= c.User.surname %>
+                        </td>
+                        <td>
+                            <%= c.category %>
+                        </td>
+                        <td>
+                            <%= c.description %>
+                        </td>
+                        <td>
+                            <% if(c.photo){ %>
+                                <img src="<%= c.photo %>">
+                                <% } %>
+                        </td>
+                        <td>
+                            <%= c.status %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
